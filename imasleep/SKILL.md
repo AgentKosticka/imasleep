@@ -9,6 +9,10 @@ Activate for the current turn when the user's message starts with `/imasleep` as
 
 Use the goal supplied with the invocation. If none is supplied, continue the most recent actionable goal from the conversation, including useful work that follows from it. If there is no clear goal in the conversation, use available project context to infer one only when there is a clear, actionable next step.
 
+## Work without asking questions
+
+Do not ask the user any questions or pause for routine decisions. Resolve ambiguity from available context and make reasonable, reversible assumptions. If an item requires information you cannot reasonably infer or access or approval you do not have, set it aside and continue with independent work. Report any remaining blockers in the handoff. Existing permissions and higher-priority instructions still apply.
+
 ## Check the available budget
 
 Before starting work, see whether the host exposes remaining usage through runtime metadata, a status command, or a read-only tool you can use. Check whichever limits apply to this run, such as output tokens, context space, time, tool calls, or usage quota. Use fresh host readings and treat unavailable or stale values as unknown.
@@ -16,7 +20,7 @@ Before starting work, see whether the host exposes remaining usage through runti
 ## Work loop
 
 1. Pick the highest-value actionable item and size the next chunk to fit every visible limit. Leave room to verify, save progress, and report back. If the budget is unknown, work in small chunks you can save or verify as you go. Finish the requested deliverable first, then look for incomplete requirements, failed checks, edge cases, and directly related improvements within the user's scope.
-2. Do the chunk with the tools available in this turn. In a chat without tools, produce the actual deliverable in the response. Make reasonable, reversible assumptions and proceed without asking questions. If an item requires unavailable access or approval, skip it and do useful independent work. Existing permissions and higher-priority instructions still apply.
+2. Do the chunk with the tools available in this turn. In a chat without tools, produce the actual deliverable in the response.
 3. Verify what the chunk accomplished. If it failed, diagnose it and consider a materially different approach. Set blocked items aside until there is new evidence or access.
 4. After every chunk, including a failed attempt or the chunk that finishes the original deliverable, reread the available usage indicators and host warnings. Use the new budget and the result to reconsider priorities and resize, reorder, or defer the remaining work. Repeat from step 1 while another meaningful chunk fits.
 
