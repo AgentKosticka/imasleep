@@ -40,4 +40,6 @@ zip -r imasleep-skill.zip imasleep
 
 ## Run limits
 
+At startup and after every chunk of work, `/imasleep` checks whatever usage limits the host exposes. It replans the next chunk around the latest reading and leaves room to verify, save, and report back. If the host provides no meter, the skill works in small chunks and adapts to any warnings it receives.
+
 The host controls permissions, available tools, token limits, and turn duration. Each invocation runs for one turn. If the host ends it early, send `/imasleep` again to continue from the available context.
